@@ -1,29 +1,48 @@
 # ZeroHop
 
-**全平台无服务器 P2P 流式大文件传输 · 跨端剪贴板 · 阅后即焚临时协作室**
+**全平台无服务器 P2P 流式大文件传输 · 跨端剪贴板 · 阅后即焚协作室（Web / PWA · Chrome / Edge 扩展 · Android）**
 
-> 本仓库仅用于托管 ZeroHop **官方在线应用发布说明、版本校验摘要与问题反馈**，不包含源代码。
+> 本仓库仅用于托管 ZeroHop **官方编译客户端、浏览器扩展安装包、版本校验摘要（SHA-256）及问题反馈**，不包含源代码。
 
 ---
 
-## 官方入口
+## 官方下载与入口
 
-| 平台 | 访问方式 |
+| 平台 | 下载 / 访问方式 |
 | :--- | :--- |
 | **Web / PWA 网页版** | https://dingzhibo.github.io/zerohop/ |
-| **问题反馈与建议** | https://github.com/dingzhibo/zerohop/issues |
+| **Android 原生客户端（APK）** | [直接下载最新版 ZeroHop-android.apk](https://github.com/dingzhibo/zerohop/releases/latest/download/ZeroHop-android.apk) |
+| **Chrome / Edge 浏览器扩展（ZIP）** | [直接下载最新版 ZeroHop-chrome-edge-extension.zip](https://github.com/dingzhibo/zerohop/releases/latest/download/ZeroHop-chrome-edge-extension.zip) |
+| **全部历史版本与 SHA-256 摘要** | https://github.com/dingzhibo/zerohop/releases |
 
 ---
 
-## 核心特性（v1.0）
+## 核心特性（v2.0）
 
-- **零中转真直连，不经网盘限速**：免注册登录，文件数据 100% 走 WebRTC DataChannel 点对点直传，0 字节经过服务器中转。同 Wi-Fi 自动走千兆局域网直连，跨城异地发 6 位口令或邀请链接即可公网 P2P 直连。
-- **纯离线 / 零服务器二维码建连**：基于自研 Compact SDP + Deflate + Base45 编解码，局域网内可压缩至单张二维码，彻底断外网也能双机互扫直连。
-- **突破浏览器内存上限的 10GB+ 流式传输**：发送端采用 `File.slice()` + `bufferedAmountLowThreshold` 严格背压流控；接收端在桌面 Chrome/Edge 直写本地磁盘（支持整个文件夹目录树），在 Safari / iOS / Firefox 自动切入 OPFS Worker 磁盘随机写，低内存稳定传输。
-- **断点续传与双层完整性校验**：多 DataChannel 并发消除队头阻塞，支持接收位图持久化与断线精准续传、每帧 CRC32 与 4 MB 块级坏块定点修复，以及与 `sha256sum` 一致的流式 SHA-256 校验。
-- **端到端防中间人安全核验（DTLS + SAS）**：直接基于活跃 DTLS 证书指纹派生 4 位 Emoji + 6 位数字安全短码，默认丝滑直传并支持按需开启严格门禁模式。
-- **跨端实时剪贴板 & 2~6 人阅后即焚协作室**：支持文本、代码片段、截图一键互推；支持 2~6 人扫码进同一房间，基于 Yjs CRDT 实现无中心共享便签多人协同编辑，关闭页面即刻销毁。
-- **极客连接诊断 & BYO TURN**：随时展开实时网络拓扑（LAN / 公网 P2P / Relay / 对称 NAT 提示）、实时吞吐曲线、RTT、多通道背压水位与分块位图矩阵，支持配置自有 TURN 服务器并一键测试连通性。
+- **全端生态打通（零服务器文件流量中转）**：
+  - **Web / PWA**：打开网页扫码或输 6 位口令即连，支持纯离线 / 局域网 Base45 压缩二维码免服务器建连；
+  - **Chrome / Edge MV3 扩展**：内置持久化 P2P 侧边栏（切标签不断连），支持任意网页右键推送选中文字、链接与图片到手机；
+  - **Android 原生客户端**：接入系统分享菜单（微信/相册/文件管理器点「分享 → ZeroHop」直接按分片流式直发，不爆内存），接收大文件原生直落 `Downloads/ZeroHop/`。
+- **突破浏览器内存上限的 10GB+ 流式传输与文件夹直传**：发送端 `File.slice()` + `bufferedAmountLowThreshold` 严格背压流控；接收端在桌面 Chrome/Edge 直写磁盘目录树，Safari / Firefox 自动走 OPFS Dedicated Worker 随机直写，移动端原生直写下载目录。
+- **自研二进制协议 + 断点续传 + 双层完整性校验**：28B 8 字节对齐二进制帧、多 DataChannel 无序并发消除队头阻塞、BitSet 位图 RLE 断点续传、CRC32 + 4 MiB 块哈希坏块定点修复与 `sha256sum` 一致的流式 SHA-256 校验。
+- **DTLS + SAS 防中间人核验 & 受信任设备簿**：基于双方 DTLS 证书指纹派生 4 位 Emoji + 6 位数字短码，支持严格门禁模式与本地记住已核验设备。
+- **2~6 人阅后即焚 CRDT 协作室（v2 进阶）**：基于 Yjs Full-Mesh 纯 P2P 同步，支持 **Markdown 实时分栏预览**、**带行号代码协同模式**、**多人实时光标感知**、**P2P 协同矢量白板（导出 PNG）** 以及**房主一键锁房**，关页即焚。
+- **极客连接诊断 & BYO TURN**：实时查看网络拓扑（LAN / 公网 P2P / Relay / 对称 NAT 提示）、实时吞吐曲线、RTT、SCTP 缓冲区水位、64 格位图热力条、DTLS 加密套件，支持配置自有 TURN 并一键导出脱敏 JSON 诊断报告。
+
+---
+
+## 浏览器扩展快捷键与安装指引
+
+| 快捷键 | 功能 |
+| :--- | :--- |
+| `Alt + Shift + Z` | 打开 / 唤起 ZeroHop 持久 P2P 侧边栏 |
+| `Alt + Shift + S` | 一键推送当前网页链接到已直连设备 |
+
+1. 下载最新 [ZeroHop-chrome-edge-extension.zip](https://github.com/dingzhibo/zerohop/releases/latest/download/ZeroHop-chrome-edge-extension.zip) 并解压到本地文件夹；
+2. 打开 `chrome://extensions` 或 `edge://extensions`，开启右上角 **「开发者模式」**；
+3. 点击 **「加载已解压的扩展程序」**，选择刚刚解压的文件夹即可完成安装。
+
+> 提示：可在 [Releases](https://github.com/dingzhibo/zerohop/releases) 页面核对 `.apk.sha256` 与 `.zip.sha256` 校验安装包完整性。
 
 ---
 
