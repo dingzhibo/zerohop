@@ -23,7 +23,7 @@
 
 ---
 
-## 核心特性（v4.1.0 全 6 端矩阵：桌面三端 + Android + Chrome/Edge/Firefox 扩展）
+## 核心特性（v4.1.1 全 6 端官方签名矩阵：桌面三端 + Android + Chrome/Edge/Firefox 扩展）
 
 - **Tauri v2 超轻原生桌面客户端（Windows / macOS / Linux · 仅 ~8 MB，v4.0 旗舰压轴）**：
   - **系统托盘静默常驻**：关闭窗口自动最小化驻留托盘保持同网雷达与常用设备在线，随时接听手机直发的文件。
@@ -67,9 +67,9 @@
 2. 打开 `chrome://extensions` 或 `edge://extensions`，开启右上角 **「开发者模式」**；
 3. 点击 **「加载已解压的扩展程序」**，选择刚刚解压的文件夹即可完成安装。
 
-**Firefox 火狐安装步骤**：
+**Firefox 火狐安装步骤（Mozilla AMO 官方签名）**：
 1. 下载最新 [ZeroHop-firefox-extension.xpi](https://github.com/dingzhibo/zerohop/releases/latest/download/ZeroHop-firefox-extension.xpi)；
-2. 打开 `about:debugging#/runtime/this-firefox` → 点击 **「临时载入附加组件」** 选中 `.xpi` 即可立即体验（或在 Firefox Developer Edition 中永久安装；若配置 Mozilla AMO 签名后普通版 Firefox 可直接拖入永久安装）。
+2. 直接把 `.xpi` 文件拖入普通版 Firefox 浏览器窗口（或在 `about:addons` 右上角齿轮点击 **「从文件安装附加组件」**）即可永久安装。
 
 > 提示：可在 [Releases](https://github.com/dingzhibo/zerohop/releases) 页面核对全部 `.sha256` 校验安装包完整性。
 
