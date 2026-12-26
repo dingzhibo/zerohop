@@ -1,6 +1,6 @@
 # ZeroHop
 
-**全平台无服务器 P2P 流式大文件传输 · 跨端剪贴板 · 零中转投屏 · 阅后即焚协作室（Windows / macOS / Linux 原生桌面 · Web / PWA · Chrome / Edge 扩展 · Android）**
+**全平台无服务器 P2P 流式大文件传输 · 跨端剪贴板 · 零中转投屏 · 阅后即焚协作室（Windows / macOS / Linux 原生桌面 · Web / PWA · Chrome / Edge / Firefox 扩展 · Android）**
 
 > 本仓库仅用于托管 ZeroHop **全平台官方编译客户端、浏览器扩展安装包、版本校验摘要（SHA-256）及问题反馈**，不包含源代码。
 
@@ -17,12 +17,13 @@
 | **Linux 原生桌面客户端（AppImage）** | [直接下载最新版 ZeroHop-linux-x64.AppImage](https://github.com/dingzhibo/zerohop/releases/latest/download/ZeroHop-linux-x64.AppImage) |
 | **Android 原生客户端（正式签名 APK）** | [直接下载最新版 ZeroHop-android.apk](https://github.com/dingzhibo/zerohop/releases/latest/download/ZeroHop-android.apk) |
 | **Chrome / Edge 浏览器扩展（MV3 ZIP）** | [直接下载最新版 ZeroHop-chrome-edge-extension.zip](https://github.com/dingzhibo/zerohop/releases/latest/download/ZeroHop-chrome-edge-extension.zip) |
+| **Firefox 火狐浏览器扩展（MV3 XPI）** | [直接下载最新版 ZeroHop-firefox-extension.xpi](https://github.com/dingzhibo/zerohop/releases/latest/download/ZeroHop-firefox-extension.xpi) |
 | **全部历史版本与 SHA-256 摘要** | https://github.com/dingzhibo/zerohop/releases |
 | **隐私政策 / 用户协议** | [隐私政策](https://dingzhibo.github.io/zerohop/privacy.html) · [用户协议](https://dingzhibo.github.io/zerohop/terms.html) · [Privacy (EN)](https://dingzhibo.github.io/zerohop/privacy-en.html) · [Terms (EN)](https://dingzhibo.github.io/zerohop/terms-en.html) |
 
 ---
 
-## 核心特性（v4.0.1 全平台原生桌面生态与移动端加固）
+## 核心特性（v4.1.0 全 6 端矩阵：桌面三端 + Android + Chrome/Edge/Firefox 扩展）
 
 - **Tauri v2 超轻原生桌面客户端（Windows / macOS / Linux · 仅 ~8 MB，v4.0 旗舰压轴）**：
   - **系统托盘静默常驻**：关闭窗口自动最小化驻留托盘保持同网雷达与常用设备在线，随时接听手机直发的文件。
@@ -43,7 +44,7 @@
   - **「我的常用设备」跨网免扫码直连**：在 DTLS 加密通道内交换随机 256-bit 密钥并仅存于双方本机（零注册账号、零云端数据库），下次即使手机 5G + 电脑公司网也能直接看见对方 **🟢 在线**，发起直连采用 `HMAC-SHA256` 验签并支持按设备开启免确认秒连。
 - **全端生态与 AirDrop 级丝滑交互（0 字节云端文件流量中转）**：
   - **Web / PWA（微信扫一扫全面优化）**：邀请二维码采用微信安全的 `?room=` 参数，微信扫一扫后按顶部右上角引导在系统默认浏览器打开 **100% 保留房间码不丢失**；微信内置浏览器收到图片时自动内联预览，支持 **长按图片直接保存到手机相册**；同时支持原生硬件加速摄像头扫码、**从相册选图识别二维码**、完整中英双语切换、首屏动态拆包秒开与纯离线 / 局域网 Base45 压缩二维码免服务器建连；支持全屏任意处拖放直传、全局 `Ctrl+V` 粘贴截图/文件极速推送、跨端截图一键复制进系统剪贴板、2~6 人房间定向单发/广播、受信任设备自动接收、图片灯箱预览及 OPFS 续传缓存一键清理；内置双语官网介绍页（`home.html`）与零 JS 严格 CSP 隐私政策/用户协议页。
-  - **Chrome / Edge MV3 扩展**：内置持久化 P2P 侧边栏（切标签不断连），接入 `/nearby` 同网雷达（手机打开雷达可直接秒连电脑浏览器），侧边栏二维码同样采用 `?room=` 微信安全链接，支持任意网页右键推送选中文字、链接与图片，以及 **一键截屏当前可见网页直推手机（`Alt + Shift + C`）**。
+  - **Chrome / Edge / Firefox MV3 扩展**：内置持久化 P2P 侧边栏（Chrome/Edge `sidePanel` + Firefox `sidebar_action` 原生双适配，切标签不断连），接入 `/nearby` 同网雷达（手机打开雷达可直接秒连电脑浏览器），侧边栏二维码同样采用 `?room=` 微信安全链接，支持任意网页右键推送选中文字、链接与图片，以及 **一键截屏当前可见网页直推手机（`Alt + Shift + C`）**。
   - **Android 原生客户端（正式签名 + Deep Link）**：支持 `zerohop://room/XXXXXX` **Deep Link 一键唤起进房**；专属品牌图标、全面屏 Safe-Area 适配与启动屏；接入系统分享菜单流式分片直发，大文件传输期间启用 **前台服务通知栏保活进度条**；内置 **SHA-256 强制校验的应用内覆盖更新**；接收文件及整个文件夹按子目录树原生直落 `Downloads/ZeroHop/`，并支持接收完成 **一键调用系统应用打开文件**。
 - **突破浏览器内存上限的 10GB+ 流式传输与文件夹直传**：发送端 `File.slice()` + `bufferedAmountLowThreshold` 严格背压流控；接收端在桌面 Chrome/Edge 直写磁盘目录树，Safari / Firefox 自动走 OPFS Dedicated Worker 随机直写，移动端原生直写下载目录。
 - **自研二进制协议 + 断点续传 + 双层完整性校验**：28B 8 字节对齐二进制帧、多 DataChannel 无序并发消除队头阻塞、BitSet 位图 RLE 断点续传、CRC32 + 4 MiB 块哈希坏块定点修复与 `sha256sum` 一致的流式 SHA-256 校验。
@@ -61,11 +62,16 @@
 | `Alt + Shift + S` | 一键推送当前网页链接到已直连设备 |
 | `Alt + Shift + C` | 一键截屏当前可见网页并直推到已直连设备 |
 
+**Chrome / Edge 安装步骤**：
 1. 下载最新 [ZeroHop-chrome-edge-extension.zip](https://github.com/dingzhibo/zerohop/releases/latest/download/ZeroHop-chrome-edge-extension.zip) 并解压到本地文件夹；
 2. 打开 `chrome://extensions` 或 `edge://extensions`，开启右上角 **「开发者模式」**；
 3. 点击 **「加载已解压的扩展程序」**，选择刚刚解压的文件夹即可完成安装。
 
-> 提示：可在 [Releases](https://github.com/dingzhibo/zerohop/releases) 页面核对 `.apk.sha256` 与 `.zip.sha256` 校验安装包完整性。
+**Firefox 火狐安装步骤**：
+1. 下载最新 [ZeroHop-firefox-extension.xpi](https://github.com/dingzhibo/zerohop/releases/latest/download/ZeroHop-firefox-extension.xpi)；
+2. 打开 `about:debugging#/runtime/this-firefox` → 点击 **「临时载入附加组件」** 选中 `.xpi` 即可立即体验（或在 Firefox Developer Edition 中永久安装；若配置 Mozilla AMO 签名后普通版 Firefox 可直接拖入永久安装）。
+
+> 提示：可在 [Releases](https://github.com/dingzhibo/zerohop/releases) 页面核对全部 `.sha256` 校验安装包完整性。
 
 ---
 
