@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="zh-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#090b10"/>
+    </linearGradient>
+    <linearGradient id="zh-beam" x1="20" y1="96" x2="108" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#zh-bg)"/>
+  <circle cx="30" cy="90" r="11" fill="#06b6d4"/>
+  <circle cx="98" cy="38" r="11" fill="#10b981"/>
+  <path d="M38 84L90 44" stroke="url(#zh-beam)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M30 42H72L38 86" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"/>
+</svg>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;wasm-unsafe-eval&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob:; media-src &#39;self&#39; blob:; font-src &#39;self&#39; data:; worker-src &#39;self&#39; blob:; connect-src &#39;self&#39; https://dingzhibo.github.io wss: ws: https: wss://zerohop-signaling.zerohop-signaling.workers.dev; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#090b10" />
+    <title>ZeroHop Privacy Policy — ZeroHop</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #090b10; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; line-height: 1.75; }
+      a { color: #22d3ee; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .topbar { position: sticky; top: 0; background: rgba(9, 11, 16, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(148,163,184,0.14); }
+      .topbar-inner { max-width: 900px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      .brand { font-weight: 700; color: #f8fafc; font-size: 16px; }
+      .nav { display: flex; gap: 14px; font-size: 13px; }
+      main { max-width: 900px; margin: 0 auto; padding: 28px 20px 64px; }
+      h1 { margin: 0 0 6px; font-size: 28px; color: #f8fafc; }
+      .meta { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
+      .banner { background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 16px; padding: 16px 18px; color: #cffafe; font-size: 14px; margin-bottom: 24px; }
+      .card { background: #10141f; border: 1px solid rgba(148,163,184,0.14); border-radius: 18px; padding: 20px 22px; margin-bottom: 16px; }
+      .card h2 { margin: 0 0 12px; font-size: 17px; color: #f8fafc; }
+      .card p { margin: 0 0 10px; font-size: 14px; color: #cbd5e1; }
+      .card ul { margin: 8px 0 0; padding-left: 20px; color: #cbd5e1; font-size: 14px; }
+      .card li { margin-bottom: 6px; }
+      .table-wrap { overflow-x: auto; margin-top: 12px; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { border: 1px solid rgba(148,163,184,0.18); padding: 9px 11px; text-align: left; vertical-align: top; }
+      th { background: #161c2b; color: #f8fafc; }
+      td { color: #cbd5e1; }
+      footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 32px; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./home.html?lang=en">⚡ ZeroHop</a>
+        <nav class="nav">
+          <a href="./home.html?lang=en">Homepage</a>
+          <a href="./">Open Web App</a>
+          <a href="./terms-en.html">Terms of Service</a>
+          <a href="./privacy.html">简体中文</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <h1>ZeroHop Privacy Policy</h1>
+      <div class="meta">Serverless P2P Streaming File Transfer, Cross-Device Clipboard &amp; Ephemeral Collab Room · v4.1.1 · 2026-12-26</div>
+      <div class="banner">Core Commitment: ZeroHop never stores your files, clipboard history, whiteboard strokes, or collaborative notes. All payload traffic flows 100% peer-to-peer over DTLS-encrypted WebRTC DataChannels with zero cloud relay, zero ads, and zero analytics SDKs.</div>
+      <section id="scope" class="card"><h2>1. Zero-Relay &amp; Burn-After-Reading Principles</h2><p>This policy covers all official ZeroHop distributions: Web / PWA, Chrome / Edge MV3 Extension, and the Android native app (APK).</p>
+<p>File chunks, clipboard items, and Yjs CRDT notes/whiteboard updates are transmitted directly peer-to-peer via WebRTC DataChannels secured with mandatory DTLS 1.2/1.3 encryption and verifiable via 4-Emoji / 6-digit Short Authentication Strings (SAS) derived from active DTLS certificate fingerprints.</p></section>
+<section id="data-flow" class="card"><h2>2. Data Processing Transparency Inventory</h2><p>ZeroHop processes only the strictly minimal ephemeral data required to establish P2P links:</p><div class="table-wrap"><table><thead><tr><th>Feature</th><th>Data Handled</th><th>Transport &amp; Storage</th><th>Cloud Retention</th></tr></thead><tbody><tr><td>Online Signaling</td><td>2-5 KB WebRTC SDP / ICE handshake &amp; room code</td><td>Ephemeral memory relay via Cloudflare Worker Durable Objects (16 KiB packet cap)</td><td>Zero persistence</td></tr><tr><td>Offline QR Mode</td><td>Compact SDP + Base45 QR frames</td><td>Optical display + local camera jsQR decoding, completely server-free</td><td>100% offline</td></tr><tr><td>Streaming Transfer</td><td>User-selected files &amp; local resume bitmap</td><td>Direct P2P; partial resume bitmaps stay in local IndexedDB/OPFS and are deleted on completion</td><td>0 bytes relayed</td></tr><tr><td>Clipboard &amp; Collab Room</td><td>Text, code, images &amp; Yjs CRDT note/whiteboard</td><td>Volatile in-memory session only; wiped immediately on tab close</td><td>0 bytes relayed</td></tr><tr><td>Trusted Devices &amp; Settings</td><td>Device name, BYO TURN config &amp; verified DTLS fingerprints</td><td>Stored exclusively in local browser/app storage</td><td>Local only</td></tr><tr><td>Update Checks</td><td>No device identifiers or personal data</td><td>Fetches public static version.json &amp; GitHub Releases SHA-256 digests</td><td>Public read-only</td></tr></tbody></table></div></section>
+<section id="android-perms" class="card"><h2>3. Android App Permissions Disclosure</h2><p>The Android client sets android:allowBackup=&quot;false&quot; and requests permissions strictly on demand:</p><div class="table-wrap"><table><thead><tr><th>Permission</th><th>Purpose</th><th>Privacy Safeguard</th></tr></thead><tbody><tr><td>INTERNET / ACCESS_NETWORK_STATE</td><td>WebRTC P2P connections, signaling handshake, and official update checks</td><td>Zero file uploads to developer servers</td></tr><tr><td>CAMERA (Optional)</td><td>Scanning room QR codes and offline Base45 SDP QR codes</td><td>Processed locally via jsQR; no media saved or uploaded</td></tr><tr><td>FOREGROUND_SERVICE_DATA_SYNC / POST_NOTIFICATIONS / WAKE_LOCK</td><td>Keeps multi-GB transfers alive during screen-lock with a live notification progress bar</td><td>Automatically stops and clears notification on completion</td></tr><tr><td>REQUEST_INSTALL_PACKAGES (Optional)</td><td>Invokes Android installer only after manual update tap and strict SHA-256 verification</td><td>Never downloads or installs silently</td></tr></tbody></table></div></section>
+<section id="ext-perms" class="card"><h2>4. Chrome / Edge MV3 Extension Permissions</h2><p>The extension adheres to Manifest V3 least-privilege and strict CSP rules:</p><div class="table-wrap"><table><thead><tr><th>Permission</th><th>Purpose</th><th>Data Boundary</th></tr></thead><tbody><tr><td>sidePanel</td><td>Hosts persistent P2P connection panel across tab switches</td><td>Direct peer-to-peer WebRTC</td></tr><tr><td>contextMenus / activeTab / host_permissions</td><td>Right-click push of selected text, links, images, and manual 1-click visible-tab screenshot push</td><td>Triggered solely by explicit user click or shortcut; never collects browsing history</td></tr><tr><td>storage / clipboardWrite</td><td>Stores signaling preference, transient push queue, and 1-click clipboard copy</td><td>Never harvests unrelated clipboard contents</td></tr></tbody></table></div></section>
+<section id="contact" class="card"><h2>5. Integrity Verification &amp; Contact</h2><p>All official Android APK and extension ZIP packages publish SHA-256 checksums on GitHub Releases. Please report questions or security issues at https://github.com/dingzhibo/zerohop/issues.</p></section>
+      <footer>Copyright © 2026 dingzhibo. All Rights Reserved.</footer>
+    </main>
+  </body>
+</html>

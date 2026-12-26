@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39; &#39;wasm-unsafe-eval&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39;; img-src &#39;self&#39; data: blob:; media-src &#39;self&#39; blob:; font-src &#39;self&#39; data:; worker-src &#39;self&#39; blob:; connect-src &#39;self&#39; https://dingzhibo.github.io wss: ws: https: wss://zerohop-signaling.zerohop-signaling.workers.dev; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#090b10" />
+    <title>ZeroHop 隐私政策 — ZeroHop</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #090b10; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; line-height: 1.75; }
+      a { color: #22d3ee; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .topbar { position: sticky; top: 0; background: rgba(9, 11, 16, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(148,163,184,0.14); }
+      .topbar-inner { max-width: 900px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      .brand { font-weight: 700; color: #f8fafc; font-size: 16px; }
+      .nav { display: flex; gap: 14px; font-size: 13px; }
+      main { max-width: 900px; margin: 0 auto; padding: 28px 20px 64px; }
+      h1 { margin: 0 0 6px; font-size: 28px; color: #f8fafc; }
+      .meta { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
+      .banner { background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 16px; padding: 16px 18px; color: #cffafe; font-size: 14px; margin-bottom: 24px; }
+      .card { background: #10141f; border: 1px solid rgba(148,163,184,0.14); border-radius: 18px; padding: 20px 22px; margin-bottom: 16px; }
+      .card h2 { margin: 0 0 12px; font-size: 17px; color: #f8fafc; }
+      .card p { margin: 0 0 10px; font-size: 14px; color: #cbd5e1; }
+      .card ul { margin: 8px 0 0; padding-left: 20px; color: #cbd5e1; font-size: 14px; }
+      .card li { margin-bottom: 6px; }
+      .table-wrap { overflow-x: auto; margin-top: 12px; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { border: 1px solid rgba(148,163,184,0.18); padding: 9px 11px; text-align: left; vertical-align: top; }
+      th { background: #161c2b; color: #f8fafc; }
+      td { color: #cbd5e1; }
+      footer { text-align: center; color: #64748b; font-size: 12px; margin-top: 32px; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./home.html">⚡ ZeroHop</a>
+        <nav class="nav">
+          <a href="./home.html">官网介绍</a>
+          <a href="./">打开 Web 应用</a>
+          <a href="./terms.html">用户协议</a>
+          <a href="./privacy-en.html">English</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <h1>ZeroHop 隐私政策</h1>
+      <div class="meta">零中转全平台 P2P 流式大文件传输、跨端剪贴板与阅后即焚协作室 · v4.1.1 · 2026-12-26</div>
+      <div class="banner">核心承诺：ZeroHop 不存储你的任何文件、剪贴板记录、白板笔迹或协作便签。所有业务数据 100% 经由 WebRTC DTLS 端到端加密点对点直传，0 字节经服务器中转，关闭页面即刻销毁；不接入任何广告、埋点或第三方追踪 SDK。</div>
+      <section id="scope" class="card"><h2>一、零中转与阅后即焚原则</h2><p>本隐私政策适用于 ZeroHop 官方提供的全部客户端：Web / PWA 网页版、Chrome / Edge Manifest V3 浏览器扩展与 Android 原生客户端（APK）。</p>
+<p>ZeroHop 采用纯点对点（P2P）架构：文件分块、剪贴板文本与图片、Yjs CRDT 协同便签与矢量白板均直接通过双方设备间的 WebRTC DataChannel（强制 DTLS 1.2/1.3 加密）传输，并支持基于双方 DTLS 证书指纹派生的 4 位 Emoji / 6 位数字安全短码（SAS）防信令层中间人劫持。</p></section>
+<section id="data-flow" class="card"><h2>二、全链路数据处理透明清单</h2><p>遵循最小必要原则，ZeroHop 在不同模式下仅处理以下瞬态数据：</p><div class="table-wrap"><table><thead><tr><th>功能模块</th><th>涉及数据</th><th>存储与传输方式</th><th>云端留存</th></tr></thead><tbody><tr><td>在线配对信令</td><td>仅 2~5 KB WebRTC SDP / ICE 候选名片与房间口令</td><td>经 Cloudflare Worker Durable Objects 内存瞬态转发（单包上限 16 KiB）</td><td>零落盘、零日志留存</td></tr><tr><td>纯离线 QR 模式</td><td>Compact SDP + Base45 压缩二维码</td><td>屏幕光学显示与本地摄像头 jsQR 识别，彻底零网络信令</td><td>完全离线，零服务器</td></tr><tr><td>文件 / 文件夹直传</td><td>用户主动选择的文件流与本地接收位图</td><td>点对点直传；未完成的断点续传位图仅保存在本机 IndexedDB / OPFS，完成后自动删除</td><td>0 字节经服务器</td></tr><tr><td>跨端剪贴板与协作室</td><td>文本、代码、截图与 Yjs 便签/白板增量</td><td>仅驻留双方当前会话内存，关闭页面或点击即焚离开后立即销毁</td><td>0 字节经服务器</td></tr><tr><td>受信任设备簿与设置</td><td>自定义设备名、BYO TURN 配置与已核验 DTLS 指纹</td><td>仅存于本机 LocalStorage / 浏览器扩展存储，绝不上传</td><td>纯本地</td></tr><tr><td>检查应用更新</td><td>无设备标识与个人数据</td><td>仅拉取公开静态清单 version.json 及 GitHub Releases SHA-256 校验值</td><td>公开只读请求</td></tr></tbody></table></div></section>
+<section id="android-perms" class="card"><h2>三、Android 客户端系统权限逐项说明</h2><p>Android 客户端声明 android:allowBackup=&quot;false&quot; 禁止系统云备份，权限均按需触发：</p><div class="table-wrap"><table><thead><tr><th>权限名称</th><th>用途说明</th><th>隐私边界</th></tr></thead><tbody><tr><td>INTERNET / ACCESS_NETWORK_STATE</td><td>用于 WebRTC P2P 直连、信令握手及检查官方更新</td><td>不上传任何文件到开发者的服务器</td></tr><tr><td>CAMERA（可选）</td><td>扫描房间二维码与纯离线 Base45 握手二维码</td><td>纯本地实时识别，不拍照、不录像、不上传画面</td></tr><tr><td>FOREGROUND_SERVICE_DATA_SYNC / POST_NOTIFICATIONS / WAKE_LOCK</td><td>在大文件传输期间显示低打扰前台通知栏进度并防止息屏断连</td><td>传输结束立即自动停止服务并移除通知</td></tr><tr><td>REQUEST_INSTALL_PACKAGES（可选）</td><td>仅在用户手动触发应用内更新并通过 APK SHA-256 强制校验后拉起系统安装器</td><td>绝不静默下载或后台安装</td></tr></tbody></table></div></section>
+<section id="ext-perms" class="card"><h2>四、Chrome / Edge 扩展（MV3）权限说明</h2><p>浏览器扩展严格遵守 Manifest V3 最小权限原则与严格 CSP：</p><div class="table-wrap"><table><thead><tr><th>扩展权限</th><th>用途说明</th><th>数据边界</th></tr></thead><tbody><tr><td>sidePanel</td><td>在浏览器侧边栏运行持久化 P2P 直连面板，切换标签页不断连</td><td>纯端到端 WebRTC 连接</td></tr><tr><td>contextMenus / activeTab / host_permissions</td><td>支持右键推送选中文字、链接、图片，以及用户主动触发「一键截屏当前可见标签页」直推对端</td><td>仅在用户主动点击菜单或快捷键时读取当前选区/图片/可见截屏，绝不后台采集浏览历史</td></tr><tr><td>storage / clipboardWrite</td><td>保存偏好信令地址与待推瞬态队列（session），支持一键复制对端推送内容</td><td>绝不读取或上传无关剪贴板内容</td></tr></tbody></table></div></section>
+<section id="contact" class="card"><h2>五、透明校验与反馈渠道</h2><p>ZeroHop 官方发布的全部 Android APK 与浏览器扩展 ZIP 均在 GitHub Releases 附带 SHA-256 完整性校验值。如有任何隐私疑问或安全报告，请通过官方反馈页（https://github.com/dingzhibo/zerohop/issues）联系我们。</p></section>
+      <footer>Copyright © 2026 dingzhibo. All Rights Reserved.</footer>
+    </main>
+  </body>
+</html>
