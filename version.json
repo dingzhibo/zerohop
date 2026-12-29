@@ -1,0 +1,20 @@
+{
+  "name": "ZeroHop",
+  "version": "4.3.0",
+  "commit": "release",
+  "builtAt": "2026-12-29T07:25:08.448Z",
+  "webUrl": "https://dingzhibo.github.io/zerohop/",
+  "apkDownloadUrl": "https://github.com/dingzhibo/zerohop/releases/download/v4.3.0/ZeroHop-android.apk",
+  "extensionDownloadUrl": "https://github.com/dingzhibo/zerohop/releases/download/v4.3.0/ZeroHop-chrome-edge-extension.zip",
+  "firefoxExtensionDownloadUrl": "https://github.com/dingzhibo/zerohop/releases/download/v4.3.0/ZeroHop-firefox-extension.xpi",
+  "winDownloadUrl": "https://github.com/dingzhibo/zerohop/releases/download/v4.3.0/ZeroHop-windows-x64-setup.exe",
+  "macDownloadUrl": "https://github.com/dingzhibo/zerohop/releases/download/v4.3.0/ZeroHop-macos-aarch64.dmg",
+  "linuxDownloadUrl": "https://github.com/dingzhibo/zerohop/releases/download/v4.3.0/ZeroHop-linux-x64.AppImage",
+  "releasePageUrl": "https://github.com/dingzhibo/zerohop/releases/tag/v4.3.0",
+  "apkSha256": "b63ba7b0f21fca28c12f9cf58afef06bf2f6f6b30bd48427c07eee708be799c1",
+  "extensionSha256": "ecbe7b4b631edcbe0e1eebf11385d457a63c049bedf915a37906ace789098206",
+  "firefoxExtensionSha256": "7b2746e0194d5b095cad9e3966d75f4e0e2e52ae498b5fa54359114b732db047",
+  "winSha256": "53b99eba8b6a5b809ea3ccb505c23bd6a58ded49093f99c1c5e27548abdb6983",
+  "macSha256": "8f458a1aa0a06c34505e2972a3cb7c031eba395226b490acce11280175548352",
+  "linuxSha256": "31e9f25d8f6169cd27cf443facf36232f95a47dd890b007adcda375cacc1b098"
+}
